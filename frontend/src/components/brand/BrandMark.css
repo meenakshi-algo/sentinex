@@ -1,0 +1,27 @@
+.brand-mark {
+  display: inline-block;
+  width: var(--brand-size, 32px);
+  height: var(--brand-size, 32px);
+  flex-shrink: 0;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-lockup__word {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.brand-lockup--on-dark .brand-lockup__word {
+  color: #f5f3ee;
+}
