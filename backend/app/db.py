@@ -25,7 +25,7 @@ def get_database_url() -> str:
 
 @contextmanager
 def get_connection() -> Generator[PgConnection, None, None]:
-    conn = psycopg2.connect(get_database_url())
+    conn = psycopg2.connect(get_database_url(), connect_timeout=5)
     try:
         yield conn
         conn.commit()

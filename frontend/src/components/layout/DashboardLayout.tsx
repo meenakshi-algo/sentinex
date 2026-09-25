@@ -19,7 +19,7 @@ export default function DashboardLayout() {
           <Outlet />
         </main>
       </div>
-      <WhatIfFloatingPanel />
+      {pathname !== '/what-if' && <WhatIfFloatingPanel />}
       <CopilotPanel />
     </div>
   )

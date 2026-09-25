@@ -9,7 +9,7 @@ router = APIRouter(prefix="/api", tags=["Decision Support"])
 
 
 @router.post("/simulate", response_model=SimulateResponse)
-async def simulate(body: SimulateRequest) -> dict:
+def simulate(body: SimulateRequest) -> dict:
     return simulate_risk(
         mfa_coverage=body.mfa_coverage,
         patch_sla_days=body.patch_sla_days,

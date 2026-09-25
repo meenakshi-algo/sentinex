@@ -16,6 +16,8 @@ export default function WhatIfFloatingPanel() {
   const debounced = useDebounce({ mfa, patchSla, edr, budget }, 400)
 
   useEffect(() => {
+    if (!open) return
+
     let cancelled = false
     setLoading(true)
     api.simulate({
@@ -35,7 +37,7 @@ export default function WhatIfFloatingPanel() {
       })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
-  }, [debounced])
+  }, [debounced, open])
 
   return (
     <div className="whatif-float">
